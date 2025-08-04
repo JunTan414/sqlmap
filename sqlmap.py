@@ -13,11 +13,7 @@ try:
     except ImportError:
         sys.exit("[!]modules missing. Visit 'https://github.com/sqlmapproject/sqlmap/#installation' or README.md")
 
-    import bdb, glob, inspect 
-    import logging, warnings
-    import re, json, time
-    import sys, shutil, os
-    import tempfile, traceback, threading
+    import warnings
 
     # argv用于传入命令行参数
     # python script.py arg1 arg2 --option value
@@ -40,9 +36,9 @@ try:
     warnings.filterwarnings(action="ignore", message=".*using a very old release", category=UserWarning)
     warnings.filterwarnings(action="ignore", message=".*default buffer size will be used", category=RuntimeWarning)
     warnings.filterwarnings(action="ignore", category=UserWarning, module="psycopg2")
-
+    
+    # data模块显然是数据模块：定义和管理全局变量、配置参数、运行时的状态，是各组件共享数据的重要媒介
     from lib.core.data import logger
-
     from lib.core.common import banner
     from lib.core.common import checkPipedInput
     from lib.core.common import checkSums
@@ -94,6 +90,11 @@ except KeyboardInterrupt:
         import time
         sys.exit("\r[%s] [CRITICAL] %s" % (time.strftime("%X"), errMsg))
 
+import inspect, os
+# import bdb, glob 
+    # import re, json, time
+    # import sys, shutil, logging
+    # import tempfile, traceback, threading
 def modulePath():
     """
     This will get us the program's directory, even if we are frozen

@@ -1,22 +1,17 @@
-#!/usr/bin/env python
-
-"""
-Copyright (c) 2006-2025 sqlmap developers (https://sqlmap.org)
-See the file 'LICENSE' for copying permission
-"""
-
 import logging, re, sys
 
+# 给日志信息“上户口”
 from lib.core.enums import CUSTOM_LOGGING
-
 logging.addLevelName(CUSTOM_LOGGING.PAYLOAD, "PAYLOAD")
 logging.addLevelName(CUSTOM_LOGGING.TRAFFIC_OUT, "TRAFFIC OUT")
 logging.addLevelName(CUSTOM_LOGGING.TRAFFIC_IN, "TRAFFIC IN")
 
+# 给日志命名并创建，今后该功能模块的日志信息全部导入此
 LOGGER = logging.getLogger("sqlmapLog")
 
 LOGGER_HANDLER = None
 try:
+    # 给日志信息上颜色的功能
     from thirdparty.ansistrm.ansistrm import ColorizingStreamHandler
 
     class _ColorizingStreamHandler(ColorizingStreamHandler):
@@ -105,6 +100,7 @@ try:
         LOGGER_HANDLER.level_map[logging.getLevelName("TRAFFIC OUT")] = (None, "magenta", False)
         LOGGER_HANDLER.level_map[logging.getLevelName("TRAFFIC IN")] = ("magenta", None, False)
 except ImportError:
+    # 导包问题直接输出到控制台——其实就是颜色设置的问题
     LOGGER_HANDLER = logging.StreamHandler(sys.stdout)
 
 FORMATTER = logging.Formatter("\r[%(asctime)s] [%(levelname)s] %(message)s", "%H:%M:%S")

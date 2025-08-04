@@ -1,10 +1,3 @@
-#!/usr/bin/env python
-
-"""
-Copyright (c) 2006-2025 sqlmap developers (https://sqlmap.org)
-See the file 'LICENSE' for copying permission
-"""
-
 class PRIORITY(object):
     LOWEST = -100
     LOWER = -50

@@ -27,5 +27,4 @@ kb = AttribDict()
 # object with each database management system specific queries
 queries = {}
 
-# logger
 logger = LOGGER
